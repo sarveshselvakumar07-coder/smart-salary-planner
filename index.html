@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSalary — Beginner Investment Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation (Hidden until Login) -->
+  <header id="navbar" class="navbar hidden">
+    <div class="brand">💰 SmartSalary</div>
+    <nav>
+      <button class="nav-btn active" onclick="showScreen('plannerScreen', this)">1. My Plan</button>
+      <button class="nav-btn" onclick="showScreen('compareScreen', this)">2. FD vs SIP vs MF</button>
+      <button class="nav-btn" onclick="showScreen('chatScreen', this)">3. AI Doubt Helper</button>
+      <button class="nav-btn logout" onclick="logoutUser()">Logout</button>
+    </nav>
+  </header>
+
+  <!-- SCREEN 1: LOGIN PAGE -->
+  <section id="loginScreen" class="screen active">
+    <div class="card login-card">
+      <h1>💰 SmartSalary</h1>
+      <p class="subtitle">Simple money planning for beginners — no confusing finance jargon.</p>
+      
+      <label>Your Name</label>
+      <input type="text" id="userName" placeholder="e.g., Arjun" />
+      
+      <label>Email ID</label>
+      <input type="email" id="userEmail" placeholder="e.g., arjun@college.edu" />
+      
+      <label>Password</label>
+      <input type="password" id="userPass" placeholder="Enter any password" />
+      
+      <button class="primary-btn" onclick="loginUser()">Login & Start Planning</button>
+      <button class="secondary-btn" onclick="demoLogin()">⚡ One-Click Demo Login (For Viva)</button>
+      <p class="tiny-note">Prototype note: Saves locally in your browser so it works offline on a pendrive.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: SALARY & PERSONALIZED PLAN -->
+  <section id="plannerScreen" class="screen">
+    <div class="container">
+      <div class="card">
+        <h2>Hello, <span id="displayUser">Friend</span>! 👋</h2>
+        <p class="subtitle">Enter your monthly salary to see how much to save and where to put it.</p>
+
+        <div class="input-grid">
+          <div>
+            <label>Monthly Salary (₹)</label>
+            <input type="number" id="salaryInput" value="40000" min="5000" step="1000" />
+          </div>
+          <div>
+            <label>Investment Duration: <strong id="yearsLabel">5 Years</strong></label>
+            <input type="range" id="yearsSlider" min="1" max="15" value="5" oninput="updateYearsLabel()" />
+          </div>
+        </div>
+
+        <button class="primary-btn" onclick="calculatePlan()">Calculate My Best Split</button>
+      </div>
+
+      <!-- Result Cards -->
+      <div id="planResult" class="card">
+        <div class="tier-badge" id="tierBadge">Balanced Growth Tier</div>
+        <p id="tierExplanation" class="explain-box"></p>
+
+        <div class="split-grid">
+          <div class="box fd-box">
+            <h3>🏦 Fixed Deposit (FD)</h3>
+            <p class="big-num" id="fdMonthly">₹0 / mo</p>
+            <p class="desc">Safe bank deposit (~6.5% p.a. est.). Protects emergencies.</p>
+          </div>
+          <div class="box sip-box">
+            <h3>📅 Monthly SIP (Equity MF)</h3>
+            <p class="big-num" id="sipMonthly">₹0 / mo</p>
+            <p class="desc">Auto-invested monthly (~12% p.a. historical est.). Builds long-term wealth.</p>
+          </div>
+          <div class="box mf-box">
+            <h3>📈 Mutual Fund (Lump Sum / Debt+Hybrid)</h3>
+            <p class="big-num" id="mfMonthly">₹0 / mo</p>
+            <p class="desc">Flexible fund basket (~10% p.a. est.). Good for medium goals.</p>
+          </div>
+        </div>
+
+        <div class="summary-banner">
+          <span>Total Monthly Investment (20% of Salary): <strong id="totalInvestedMonthly">₹0</strong></span>
+          <span>Estimated Value in <strong id="summaryYears">5</strong> Years: <strong id="totalFutureValue">₹0</strong></span>
+        </div>
+        <p class="tiny-note">*Educational projection only. Bank FD rates vary by tenure/bank; Mutual Fund & SIP returns depend on market performance and are not guaranteed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: COMPARISON (FD vs SIP vs MF) -->
+  <section id="compareScreen" class="screen">
+    <div class="container">
+      <div class="card">
+        <h2>⚖️ Compare All Options Side-by-Side</h2>
+        <p class="subtitle">If you invest your entire monthly savings (<strong id="compareAmount">₹8,000/mo</strong>) for <strong id="compareYears">5 Years</strong>, look at the difference:</p>
+
+        <div class="compare-bars" id="compareBars"></div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Fixed Deposit (FD)</th>
+              <th>SIP (Monthly Method)</th>
+              <th>Mutual Fund (MF)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>6th-Grade Meaning</strong></td>
+              <td>Locked bank piggy bank with fixed interest</td>
+              <td>Automatic monthly pocket-money investing</td>
+              <td>A shared basket of many company stocks/bonds</td>
+            </tr>
+            <tr>
+              <td><strong>Risk Level</strong></td>
+              <td>Very Low (Safe)</td>
+              <td>Medium to High (Smoothed over time)</td>
+              <td>Medium to High (Moves with market)</td>
+            </tr>
+            <tr>
+              <td><strong>Typical Est. Return</strong></td>
+              <td>~6.25% – 7.25% p.a.</td>
+              <td>~10% – 12% p.a. (Long term)</td>
+              <td>~9% – 12% p.a. (Varies by fund type)</td>
+            </tr>
+            <tr>
+              <td><strong>Best For</strong></td>
+              <td>Emergency fund & 1–3 year goals</td>
+              <td>Salaried beginners building wealth</td>
+              <td>Investing bonus money for 5+ years</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: AI DOUBT CHATBOT -->
+  <section id="chatScreen" class="screen">
+    <div class="container">
+      <div class="card">
+        <h2>🤖 Beginner Money Mentor (AI Doubt Helper)</h2>
+        <p class="subtitle">Confused about any term? Tap a question below or type your own doubt!</p>
+
+        <div class="quick-chips">
+          <button onclick="askQuick('What is SIP in simple words?')">What is SIP?</button>
+          <button onclick="askQuick('Is FD safer than Mutual Funds?')">Is FD safer than MF?</button>
+          <button onclick="askQuick('How much should I invest from my salary?')">How much from my salary?</button>
+          <button onclick="askQuick('What happens if I miss a SIP payment?')">What if I miss a SIP?</button>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+          <div class="bot-msg">Hi! I know your current salary plan. Ask me anything about FD, SIP, Mutual Funds, or risk!</div>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type your question here..." onkeypress="if(event.key==='Enter') sendChat()" />
+          <button class="primary-btn" onclick="sendChat()">Ask</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

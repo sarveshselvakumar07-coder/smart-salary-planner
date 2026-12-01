@@ -1,0 +1,88 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { margin: 0; background: #f3f6fb; color: #1e293b; }
+
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #0f172a; color: white; padding: 12px 24px; flex-wrap: wrap; gap: 10px;
+}
+.brand { font-size: 1.25rem; font-weight: bold; }
+.nav-btn {
+  background: transparent; color: #cbd5e1; border: 1px solid #334155;
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-left: 6px;
+}
+.nav-btn.active, .nav-btn:hover { background: #2563eb; color: white; border-color: #2563eb; }
+.nav-btn.logout { border-color: #ef4444; color: #fca5a5; }
+
+.screen { display: none; padding: 24px 16px; }
+.screen.active { display: block; }
+.container { max-width: 920px; margin: 0 auto; }
+
+.card {
+  background: white; border-radius: 14px; padding: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); margin-bottom: 20px;
+}
+.login-card { max-width: 420px; margin: 40px auto; }
+.subtitle { color: #64748b; margin-top: -6px; margin-bottom: 18px; }
+
+label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.92rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"] {
+  width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;
+}
+input[type="range"] { width: 100%; margin-top: 8px; }
+
+.primary-btn {
+  width: 100%; background: #2563eb; color: white; border: none; padding: 12px;
+  border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 16px;
+}
+.primary-btn:hover { background: #1d4ed8; }
+.secondary-btn {
+  width: 100%; background: #e2e8f0; color: #0f172a; border: none; padding: 10px;
+  border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px;
+}
+
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+.box { padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
+.fd-box { background: #eff6ff; border-color: #bfdbfe; }
+.sip-box { background: #ecfdf5; border-color: #a7f3d0; }
+.mf-box { background: #fefce8; border-color: #fde68a; }
+.big-num { font-size: 1.4rem; font-weight: 800; margin: 8px 0; color: #0f172a; }
+.desc { font-size: 0.88rem; color: #475569; margin: 0; }
+
+.tier-badge {
+  display: inline-block; background: #dbeafe; color: #1e40af;
+  padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.85rem;
+}
+.explain-box { background: #f8fafc; padding: 12px; border-left: 4px solid #2563eb; border-radius: 6px; }
+.summary-banner {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  background: #0f172a; color: white; padding: 14px 18px; border-radius: 10px;
+}
+.tiny-note { font-size: 0.78rem; color: #64748b; margin-top: 12px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.92rem; }
+th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
+th { background: #f1f5f9; }
+
+.bar-row { margin-bottom: 12px; }
+.bar-fill { height: 24px; border-radius: 6px; color: white; font-size: 0.85rem; padding: 3px 10px; font-weight: 600; }
+
+.quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.quick-chips button {
+  background: #e0e7ff; color: #1e3a8a; border: none; padding: 7px 12px;
+  border-radius: 16px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+}
+.chat-box {
+  height: 260px; overflow-y: auto; border: 1px solid #cbd5e1;
+  border-radius: 10px; padding: 14px; background: #f8fafc; margin-bottom: 12px;
+}
+.bot-msg, .user-msg { padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; max-width: 82%; line-height: 1.4; }
+.bot-msg { background: #e2e8f0; color: #0f172a; }
+.user-msg { background: #2563eb; color: white; margin-left: auto; }
+.chat-input-row { display: flex; gap: 10px; }
+.chat-input-row .primary-btn { width: 110px; margin-top: 0; }
+.hidden { display: none !important; }
+
+@media (max-width: 700px) {
+  .input-grid, .split-grid { grid-template-columns: 1fr; }
+}
